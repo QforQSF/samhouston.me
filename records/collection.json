@@ -1,5 +1,95 @@
 [
   {
+    "id": 8541806,
+    "artist": "The Jimi Hendrix Experience",
+    "title": "Are You Experienced",
+    "year": 2014,
+    "genre": [
+      "Rock",
+      "Blues"
+    ],
+    "style": [
+      "Blues Rock",
+      "Psychedelic Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Legacy",
+    "thumb": "covers/8541806.jpg",
+    "discogsUrl": "https://www.discogs.com/release/8541806",
+    "dateAdded": "2026-07-03T11:51:00-07:00"
+  },
+  {
+    "id": 37601889,
+    "artist": "AFI",
+    "title": "Decemberunderground",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Emo",
+      "Alternative Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Interscope Records",
+    "thumb": "covers/37601889.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37601889",
+    "dateAdded": "2026-07-03T11:45:14-07:00"
+  },
+  {
+    "id": 1641608,
+    "artist": "NOFX",
+    "title": "So Long And Thanks For All The Shoes",
+    "year": 1997,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Epitaph",
+    "thumb": "covers/1641608.jpg",
+    "discogsUrl": "https://www.discogs.com/release/1641608",
+    "dateAdded": "2026-07-03T11:41:07-07:00"
+  },
+  {
+    "id": 378568,
+    "artist": "Bad Religion",
+    "title": "No Control",
+    "year": 1989,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Epitaph",
+    "thumb": "covers/378568.jpg",
+    "discogsUrl": "https://www.discogs.com/release/378568",
+    "dateAdded": "2026-07-03T11:40:27-07:00"
+  },
+  {
+    "id": 37476591,
+    "artist": "Kirby Lauryen",
+    "title": "Miss Black America",
+    "year": 2026,
+    "genre": [
+      "Funk / Soul",
+      "Blues"
+    ],
+    "style": [
+      "Rhythm & Blues",
+      "Neo Soul"
+    ],
+    "format": "Vinyl",
+    "label": "Diamond West",
+    "thumb": "covers/37476591.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37476591",
+    "dateAdded": "2026-07-03T11:39:32-07:00"
+  },
+  {
     "id": 37074204,
     "artist": "Joff Bush",
     "title": "Up Here (The Orchestral Album)",
