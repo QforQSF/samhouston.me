@@ -7,6 +7,7 @@ Vinyl collection gallery for samhouston.me, powered by the Discogs API.
 1. A GitHub Action (`.github/workflows/refresh-collection.yml`) runs weekly (Mondays 08:00 UTC) and on manual trigger.
 2. The Action runs `records/fetch-collection.mjs`, which paginates through the Discogs API for user `QforQ`, downloads cover art into `records/covers/`, and writes the flattened result to `records/collection.json`.
 3. Any changes get committed back to the repo by the `github-actions[bot]` user.
+   Each run also re-enables its own schedule, because GitHub pauses scheduled workflows after 60 days without repo activity.
 4. `records/index.html` loads `collection.json` at runtime. If it doesn't exist yet, it falls back to `sample-collection.json` so the page never breaks.
 
 ## One-time setup
