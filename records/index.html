@@ -1,676 +1,309 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Records · Sam Houston</title>
-  <meta name="description" content="Sam Houston's vinyl collection, pulled from Discogs."/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Fraunces:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Records | Sam Houston</title>
+  <meta name="description" content="Flip through Sam Houston's record collection, synced from Discogs every week.">
+  <link rel="canonical" href="https://samhouston.me/records/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://samhouston.me/records/">
+  <meta property="og:title" content="On the turntable: Sam Houston's records">
+  <meta property="og:description" content="Flip through the crates. Yes, Blink-182 gets its own.">
+  <meta property="og:image" content="https://samhouston.me/images/social-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Oswald:wght@500;700&display=swap">
   <style>
-    :root {
-      --ink: #0d0d0d;
-      --paper: #f7f4f0;
-      --accent: #cc1a2b;
-      --accent2: #1a3a6b;
-      --muted: #6b6560;
-      --card: #edeae5;
-      --accent-soft: rgba(204,26,43,0.08);
-      --border: rgba(0,0,0,0.08);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --black: #0d0d0d; --cream: #f0ece0; --red: #c0392b; --red-dark: #a02a1e; --sleeve: #242321; --head: Oswald, Impact, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); font-size: 17px; line-height: 1.65; }
+    body { background: var(--black); color: var(--cream); font: 18px/1.6 "Libre Franklin", Helvetica, Arial, sans-serif; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    button, input, select { font: inherit; color: inherit; border-radius: 0; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    h1, h2 { font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.04; }
+    h1 { font-size: clamp(52px, 7.4vw, 124px); }
+    h2 { font-size: clamp(36px, 4.4vw, 60px); }
+    .band { padding: clamp(48px, 5vw, 80px) 5vw; }
+    
+    .top { display: flex; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between; align-items: center; padding: 24px 5vw 0; font: 500 18px/1.4 var(--head); }
+    .top a { display: inline-block; padding: 8px 0; text-decoration: none; }
+    .top a:hover, .top a[aria-current] { text-decoration: underline; }
+    .name { font-weight: 700; font-size: 24px; }
+    .top ul { display: flex; flex-wrap: wrap; gap: 0 28px; list-style: none; }
 
-    nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center; background: var(--paper); border-bottom: 1px solid var(--border); }
-    .nav-logo { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 40px; padding: 32px 5vw 0; }
+    .intro p { max-width: 30ch; }
 
-    .page { max-width: 1280px; margin: 0 auto; padding: 6rem 2rem 3rem; }
+    .flow { --s: clamp(230px, min(34vw, 56svh), 520px); position: relative; height: calc(var(--s) + 72px); overflow: hidden; touch-action: pan-y; }
+    .sleeve { position: absolute; top: 32px; left: calc(50% - var(--s) / 2); width: var(--s); height: var(--s); padding: 0; border: 0; background: var(--sleeve); transition: transform 0.35s ease-out, filter 0.35s ease-out; }
+    .sleeve img, .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .sleeve:focus-visible { outline-offset: -6px; }
+    .blank { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; height: 100%; padding: 10%; background: var(--sleeve); color: var(--cream); text-align: left; font: 700 clamp(14px, 1.4vw, 20px)/1.2 var(--head); overflow: hidden; }
+    .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; padding: 0 5vw; }
+    .now > div:first-child { flex: 1 1 340px; min-width: 0; }
+    .now h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .now p { margin-top: 8px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { min-height: 50px; padding: 0 22px; background: none; border: 2px solid var(--cream); font-weight: 700; }
+    .btn:hover { background: var(--cream); color: var(--black); }
+    .btn.red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn.red:hover { background: var(--red-dark); border-color: var(--red-dark); }
 
-    /* ---------- Page header ---------- */
-    .section-label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
-    h1 { font-family: 'Fraunces', serif; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 1.25rem; }
-    h1 em { font-style: italic; color: var(--accent2); }
+    .crates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px 28px; margin-top: 20px; }
+    @media (min-width: 1040px) { .crates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .crate { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+    .crate .peek { display: block; position: relative; height: 150px; overflow: hidden; }
+    .crate img { position: absolute; width: 40%; aspect-ratio: 1; object-fit: cover; transition: translate 0.2s ease-out; }
+    .crate img:nth-child(1) { left: 6%; top: 34px; rotate: -5deg; }
+    .crate img:nth-child(2) { left: 32%; top: 16px; rotate: 2deg; }
+    .crate img:nth-child(3) { left: 55%; top: 38px; rotate: 6deg; }
+    .crate:hover img { translate: 0 -8px; }
+    .crate .front { display: block; position: relative; padding: 18px 22px 22px; background: var(--sleeve); font-size: 16px; line-height: 1.4; }
+    .crate[data-id="blink"] .front { background: var(--red); color: #fff; }
+    .crate[aria-pressed="true"] .front { background: var(--cream); color: var(--black); }
+    .crate b { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font: 700 30px/1.15 var(--head); text-transform: uppercase; }
 
-    /* ---------- Top stats strip ---------- */
-    .stats-strip { display: flex; flex-wrap: wrap; gap: 2.5rem 3rem; padding: 1.25rem 0 1.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; }
-    .stat-item { display: flex; align-items: baseline; gap: 0.7rem; }
-    .stat-num { font-family: 'Fraunces', serif; font-size: 1.75rem; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
-    .stat-lbl { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .paper { background: var(--cream); color: var(--black); }
+    .finder { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; }
+    .fields { display: flex; flex-wrap: wrap; gap: 16px; flex: 0 1 620px; }
+    .fields label { flex: 1 1 180px; font-size: 16px; font-weight: 600; }
+    .fields label:first-child { flex-grow: 2; flex-basis: 260px; }
+    .fields input, .fields select { display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; background: #fff; border: 2px solid var(--black); font-weight: 400; }
+    .status { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; min-height: 44px; margin-top: 20px; }
+    .status button { min-height: 44px; background: none; border: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(28%, 150px), 1fr)); gap: 24px 16px; margin-top: 12px; list-style: none; }
+    .grid li { min-width: 0; }
+    .grid a { display: block; text-decoration: none; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+    .grid a:hover strong { text-decoration: underline; }
+    .cover { display: block; aspect-ratio: 1; margin-bottom: 8px; background: var(--sleeve); }
+    .grid strong, .now h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+    .legal { padding: 28px 5vw; font-size: 15px; }
 
-    /* ---------- Hero tile grid (Vizcogs-style) ---------- */
-    .hero-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; margin-bottom: 3rem; }
-    .hero-tile { display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; position: relative; transition: transform 0.15s; background: none; border: none; padding: 0; text-align: left; font: inherit; }
-    .hero-tile:hover { transform: translateY(-3px); }
-    .hero-cover { position: relative; aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: var(--card); box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 0.75rem; }
-    .hero-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1; }
-    .hero-cover-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.75rem; text-align: center; background: linear-gradient(135deg, #e8e3dc, #d4cec4); color: var(--muted); font-size: 0.65rem; }
-    .hero-cover-fallback b { color: var(--ink); font-family: 'Fraunces', serif; font-size: 0.8rem; font-weight: 600; line-height: 1.2; display: block; margin-bottom: 0.2rem; }
-    .hero-shuffle { position: absolute; top: 0.5rem; right: 0.5rem; width: 32px; height: 32px; border-radius: 50%; background: rgba(13,13,13,0.75); color: #fff; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transition: opacity 0.15s, background 0.15s; z-index: 2; }
-    .hero-tile:hover .hero-shuffle { opacity: 1; }
-    .hero-shuffle:hover { background: var(--accent); }
-    .hero-shuffle svg { width: 16px; height: 16px; }
-    .hero-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.4rem; }
-    .hero-label .count { color: var(--muted); font-weight: 400; letter-spacing: 0.08em; }
-    .hero-headline { font-family: 'Fraunces', serif; font-size: 0.92rem; font-weight: 600; line-height: 1.25; color: var(--ink); margin-bottom: 0.15rem; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .hero-sub { font-size: 0.75rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-    /* ---------- Filter + sort bar (compact horizontal) ---------- */
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
-    .controls-left { display: flex; align-items: center; gap: 1.25rem; flex: 1; flex-wrap: wrap; }
-    .result-count { font-size: 0.85rem; color: var(--muted); }
-    .result-count b { color: var(--ink); font-weight: 500; }
-    .active-filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .active-chip { font-size: 0.72rem; font-weight: 500; padding: 0.25rem 0.7rem 0.25rem 0.75rem; border-radius: 20px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; border: none; font-family: inherit; }
-    .active-chip:hover { background: var(--accent2); }
-    .active-chip .x { font-size: 1rem; line-height: 1; }
-    .sort-wrap { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: var(--muted); }
-    .sort-wrap label { font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
-    .sort-wrap select { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; color: var(--ink); background: var(--paper); border: 1.5px solid rgba(0,0,0,0.12); border-radius: 20px; padding: 0.3rem 0.85rem; cursor: pointer; }
-    .sort-wrap select:focus { outline: none; border-color: var(--accent); }
-    .clear-btn { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 20px; background: transparent; border: 1.5px solid var(--accent); color: var(--accent); cursor: pointer; transition: all 0.15s; }
-    .clear-btn:hover { background: var(--accent); color: #fff; }
-    .search-wrap { position: relative; display: flex; align-items: center; min-width: 220px; }
-    .search-wrap svg { position: absolute; left: 0.75rem; width: 14px; height: 14px; color: var(--muted); pointer-events: none; }
-    .search-input { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--ink); background: var(--paper); border: 1.5px solid rgba(0,0,0,0.12); border-radius: 20px; padding: 0.4rem 0.85rem 0.4rem 2.1rem; width: 100%; transition: border-color 0.15s; }
-    .search-input::placeholder { color: var(--muted); }
-    .search-input:focus { outline: none; border-color: var(--accent); }
-    /* Hide hero grid + filter details while a search is active */
-    .page.searching .hero-grid, .page.searching details.filter-details { display: none; }
-
-    /* Filter pill bars — collapsible to save space */
-    details.filter-details { margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; }
-    details.filter-details summary { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); cursor: pointer; padding: 0.5rem 0; list-style: none; display: flex; align-items: center; gap: 0.5rem; }
-    details.filter-details summary::-webkit-details-marker { display: none; }
-    details.filter-details summary::before { content: '＋'; color: var(--accent); font-size: 0.9rem; transition: transform 0.15s; }
-    details.filter-details[open] summary::before { content: '−'; }
-    details.filter-details summary:hover { color: var(--accent); }
-    .filter-group { margin-top: 1rem; }
-    .filter-group:first-of-type { margin-top: 0.75rem; }
-    .filter-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; display: block; }
-    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .filter-btn { font-family: 'DM Sans', sans-serif; font-size: 0.74rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 20px; border: 1.5px solid rgba(0,0,0,0.12); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.15s; }
-    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-    /* ---------- Main dense grid ---------- */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 0.75rem; margin-bottom: 4rem; }
-    .album { position: relative; aspect-ratio: 1; border-radius: 3px; overflow: hidden; background: var(--card); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; text-decoration: none; display: block; }
-    .album:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
-    .album img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1; }
-    .album-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.5rem; text-align: center; color: var(--muted); font-size: 0.6rem; background: linear-gradient(135deg, #e8e3dc, #d4cec4); }
-    .album-fallback b { color: var(--ink); font-family: 'Fraunces', serif; font-size: 0.72rem; font-weight: 600; line-height: 1.15; margin-bottom: 0.2rem; display: block; }
-    .album-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(13,13,13,0.92) 100%); opacity: 0; transition: opacity 0.15s; display: flex; flex-direction: column; justify-content: flex-end; padding: 0.6rem 0.7rem; color: #fff; pointer-events: none; z-index: 2; }
-    .album:hover .album-overlay { opacity: 1; }
-    .album-artist { font-size: 0.62rem; color: rgba(255,255,255,0.85); font-style: italic; font-family: 'Fraunces', serif; line-height: 1.2; }
-    .album-title { font-size: 0.7rem; font-weight: 500; line-height: 1.15; margin: 0.15rem 0 0.2rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .album-year { font-size: 0.62rem; color: rgba(255,255,255,0.7); letter-spacing: 0.04em; }
-
-    .empty-state { text-align: center; padding: 4rem 2rem; color: var(--muted); font-size: 0.95rem; grid-column: 1 / -1; }
-
-    /* ---------- Charts section ---------- */
-    .charts { border-top: 1px solid var(--border); padding-top: 3rem; margin-bottom: 4rem; }
-    .charts h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 2rem; }
-    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-    .chart-card h3 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
-    #genreChart { max-height: 220px; }
-    .bar-row { margin-bottom: 0.7rem; font-size: 0.8rem; }
-    .bar-row-label { display: flex; justify-content: space-between; margin-bottom: 0.25rem; color: var(--muted); }
-    .bar-row-label b { color: var(--ink); font-weight: 500; }
-    .bar-track { height: 8px; background: rgba(0,0,0,0.06); border-radius: 4px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 4px; transition: width 0.4s ease; }
-
-    footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem; font-size: 0.82rem; color: var(--muted); }
-    footer a { color: var(--accent); text-decoration: none; }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 1100px) { .hero-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 820px) { .charts-grid { grid-template-columns: 1fr; gap: 2rem; } }
-    @media (max-width: 640px) {
-      nav { padding: 1rem; }
-      .nav-links { gap: 1.2rem; }
-      .page { padding: 5.5rem 1.25rem 2rem; }
-      .hero-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
-      .stats-strip { gap: 1.25rem 2rem; }
-      .stat-num { font-size: 1.4rem; }
-      .grid { grid-template-columns: repeat(auto-fill, minmax(95px, 1fr)); gap: 0.55rem; }
-    }
+    @media (max-width: 760px) { .grid { gap: 20px 12px; } .grid a { font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sleeve, .crate img { transition: none; } }
   </style>
 </head>
 <body>
 
-<nav>
-  <a class="nav-logo" href="/">Sam Houston</a>
-  <ul class="nav-links">
+<nav class="top" aria-label="Main">
+  <a class="name" href="/">Sam Houston</a>
+  <ul>
     <li><a href="/#punk">707 Punk</a></li>
-    <li><a href="/#about">About</a></li>
     <li><a href="/#work">Work</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/records/" aria-current="page">Records</a></li>
     <li><a href="/#contact">Contact</a></li>
-    <li><a href="/records/" class="active">Records</a></li>
   </ul>
 </nav>
 
-<main class="page">
-  <div class="section-label">Collection</div>
-  <h1>On the <em>turntable</em>.</h1>
+<main>
+  <header class="intro">
+    <h1>On the turntable</h1>
+    <p id="summary">Flip through, newest first.</p>
+  </header>
+  <p id="problem" class="band" hidden>The records didn’t load. You can still see them all <a href="https://www.discogs.com/user/QforQ/collection">on Discogs</a>.</p>
+  <noscript><p class="band">This page needs JavaScript. You can see every record <a href="https://www.discogs.com/user/QforQ/collection">on Discogs</a>.</p></noscript>
 
-  <!-- =============== TOP STATS STRIP =============== -->
-  <section class="stats-strip" id="statsStrip" aria-label="Collection stats">
-    <!-- populated by JS -->
-  </section>
-
-  <!-- =============== HERO TILE GRID =============== -->
-  <section class="hero-grid" id="heroGrid" aria-label="Featured records">
-    <!-- populated by JS -->
-  </section>
-
-  <!-- =============== FILTER + SORT CONTROLS =============== -->
-  <section class="controls" aria-label="Filter and sort">
-    <div class="controls-left">
-      <div class="search-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" class="search-input" id="searchInput" placeholder="Search artist or title…" aria-label="Search records"/>
+  <div id="app" hidden>
+    <section aria-label="Flip through the records">
+      <div class="flow" id="flow"></div>
+      <div class="now">
+        <div aria-live="polite">
+          <h2 id="nowTitle"></h2>
+          <p><strong id="nowArtist"></strong> <span id="nowMeta"></span></p>
+          <p><a id="nowLink">See it on Discogs</a></p>
+        </div>
+        <div class="controls">
+          <button class="btn" type="button" id="newer">Newer</button>
+          <button class="btn" type="button" id="older">Older</button>
+          <button class="btn red" type="button" id="random">Pick one for me</button>
+        </div>
       </div>
-      <div class="result-count"><b id="resultCount">0</b> showing</div>
-      <div class="active-filters" id="activeFilters"></div>
-    </div>
-    <div class="sort-wrap">
-      <label for="sortSelect">Sort</label>
-      <select id="sortSelect">
-        <option value="added-desc">Recently added</option>
-        <option value="added-asc">Oldest added</option>
-        <option value="year-desc">Year (newest)</option>
-        <option value="year-asc">Year (oldest)</option>
-        <option value="artist-asc">Artist (A–Z)</option>
-        <option value="genre-asc">Genre</option>
-        <option value="decade-desc">Decade (newest)</option>
-        <option value="decade-asc">Decade (oldest)</option>
-      </select>
-    </div>
-    <button class="clear-btn" id="clearFilters">Clear</button>
-  </section>
+    </section>
 
-  <!-- Collapsible filter pill bars -->
-  <details class="filter-details">
-    <summary>More filters</summary>
-    <div class="filter-group">
-      <span class="filter-label">Genre</span>
-      <div class="filter-buttons" id="genreFilters"></div>
-    </div>
-    <div class="filter-group">
-      <span class="filter-label">Decade</span>
-      <div class="filter-buttons" id="decadeFilters"></div>
-    </div>
-    <div class="filter-group">
-      <span class="filter-label">Format</span>
-      <div class="filter-buttons" id="formatFilters"></div>
-    </div>
-    <div class="filter-group">
-      <span class="filter-label">Label</span>
-      <div class="filter-buttons" id="labelFilters"></div>
-    </div>
-  </details>
-
-  <!-- =============== MAIN GRID =============== -->
-  <section class="grid" id="grid" aria-label="Album grid"></section>
-
-  <!-- =============== CHARTS =============== -->
-  <section class="charts">
-    <h2>By the numbers.</h2>
-    <div class="charts-grid">
-      <div class="chart-card">
-        <h3>Genre breakdown</h3>
-        <canvas id="genreChart"></canvas>
+    <section class="band">
+      <div>
+        <h2>Pick a crate</h2>
+        <div class="crates" id="crates"></div>
       </div>
-      <div class="chart-card">
-        <h3>Records by decade</h3>
-        <div id="decadeBars"></div>
+    </section>
+
+    <section class="band paper" id="all">
+      <div>
+        <div class="finder">
+          <h2 id="listTitle"></h2>
+          <div class="fields">
+            <label>Search artist, title, label or style
+              <input type="search" id="search" autocomplete="off">
+            </label>
+            <label>Sort by
+              <select id="sort">
+                <option value="added">Recently added</option>
+                <option value="artist">Artist, A to Z</option>
+                <option value="new">Newest pressing</option>
+                <option value="old">Oldest pressing</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="status"><span id="count" role="status"></span><button type="button" id="reset" hidden>Show everything</button></div>
+        <ul class="grid" id="grid"></ul>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
-<footer><p>© 2026 Sam Houston · Data via <a href="https://www.discogs.com/user/QforQ">Discogs</a></p></footer>
+<footer class="legal">Synced from <a href="https://www.discogs.com/user/QforQ/collection">Discogs</a> every Monday. © 2026 Sam Houston</footer>
 
 <script>
-/* ============================================================
-   DISCOGS COLLECTION GALLERY — Vizcogs-inspired layout
-   ------------------------------------------------------------
-   Data comes from records/collection.json, refreshed weekly by
-   the "Refresh Discogs Collection" GitHub Action. Sample fallback
-   at records/sample-collection.json for first-run / local dev.
+/* Data: collection.json, refreshed weekly by the "Refresh Discogs Collection"
+   GitHub Action. Falls back to sample-collection.json for local development. */
+const $ = (id) => document.getElementById(id);
+const has = (list, ...names) => (list || []).some((x) => names.includes(x));
 
-   Layout:
-     - Top stats strip: Records · Artists · Decades · Year range
-     - Hero tile grid: Random (shuffle) · Recent · Top Artist ·
-       Top Label · Top Decade · Deepest Genre
-     - Filter/sort bar + collapsible pill filters
-     - Dense album grid (115px tiles)
-     - Charts below (genre pie, decade bars)
-   ============================================================ */
+// "show" lists the Discogs release IDs whose covers stick out of each crate.
+const CRATES = [
+  { id: 'punk', name: 'Punk', note: 'Punk, pop punk, hardcore and emo', show: [11533894, 8083608, 35935414], test: (r) => has(r.style, 'Punk', 'Pop Punk', 'Hardcore', 'Emo') },
+  { id: 'blink', name: 'Blink-182', note: 'Yes, they get their own crate', show: [36588706, 4243612, 6826385], test: (r) => r.artist === 'Blink-182' },
+  { id: 'indie', name: 'Indie', note: 'Indie rock and indie pop', show: [30150737, 14394149, 37952025], test: (r) => has(r.style, 'Indie Rock', 'Indie Pop') },
+  { id: 'old', name: 'Pre-1990', note: 'Pressed before 1990', show: [774430, 448766, 1344932], test: (r) => r.year > 0 && r.year < 1990 },
+  { id: 'screen', name: 'Stage and screen', note: 'Soundtracks, scores and Rocky Horror', show: [12767981, 32809845, 14908329], test: (r) => has(r.genre, 'Stage & Screen') },
+  { id: 'kids', name: 'Kids’ stuff', note: 'Mister Rogers, Bluey and Ms. Rachel', show: [2211658, 35784901, 38543679], test: (r) => has(r.genre, "Children's") },
+];
 
-let collection = [];
-let activeFilters = { genre: null, decade: null, format: null, label: null, artist: null };
-let searchQuery = '';
-let currentSort = 'added-desc';
-let randomPick = null; // initially ISO-week seeded, shuffle button re-rolls
+let records = [], at = 0, crate = null;
+const sleeves = new Map();
 
-async function init() {
-  try {
-    let res = await fetch('collection.json');
-    if (!res.ok) throw new Error('no collection.json');
-    collection = await res.json();
-  } catch (e) {
+const plain = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const meta = (r) => [r.year ? r.year + ' pressing' : '', r.label].filter(Boolean).join(' · ');
+
+function el(tag, props, ...kids) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids);
+  return node;
+}
+
+// Cover image, or the title on a plain sleeve when Discogs has no picture.
+function art(r, lazy) {
+  const blank = () => el('span', { className: 'blank', textContent: r.title });
+  if (!/\.\w+$/.test(r.thumb || '')) return blank();
+  const img = el('img', { alt: '', width: 500, height: 500, loading: lazy ? 'lazy' : 'eager', draggable: false });
+  img.onerror = () => img.replaceWith(blank());
+  img.src = r.thumb;
+  return img;
+}
+
+function flipTo(n) {
+  const total = records.length;
+  at = ((n % total) + total) % total;
+  const reach = Math.min(5, Math.floor((total - 1) / 2));
+  const keep = new Set();
+  for (let offset = -reach; offset <= reach; offset++) {
+    const i = (((at + offset) % total) + total) % total;
+    const r = records[i], far = Math.abs(offset), side = Math.sign(offset);
+    keep.add(i);
+    let b = sleeves.get(i);
+    if (!b) {
+      b = el('button', { type: 'button', className: 'sleeve', tabIndex: -1, onclick: () => flipTo(i) }, art(r));
+      sleeves.set(i, b);
+      $('flow').append(b);
+    }
+    b.setAttribute('aria-label', r.title + ' by ' + r.artist);
+    b.style.zIndex = 10 - far;
+    b.style.transform = 'translateX(calc(var(--s) * ' + (side * (far ? 0.62 + (far - 1) * 0.27 : 0)) + ')) perspective(1100px) rotateY(' + side * -52 + 'deg) scale(' + (far ? 0.86 : 1) + ')';
+    b.style.filter = far ? 'brightness(' + (0.8 - far * 0.08) + ')' : 'none';
+  }
+  for (const [i, b] of sleeves) if (!keep.has(i)) { b.remove(); sleeves.delete(i); }
+  const r = records[at];
+  $('nowTitle').textContent = r.title;
+  $('nowArtist').textContent = r.artist;
+  $('nowMeta').textContent = meta(r) && '· ' + meta(r);
+  $('nowLink').href = r.discogsUrl;
+}
+
+function drawCrates() {
+  for (const c of CRATES) {
+    const inside = records.filter(c.test);
+    if (!inside.length) continue;
+    const pictured = inside.filter((r) => /\.\w+$/.test(r.thumb || ''));
+    const picks = [...new Set([...c.show.map((id) => pictured.find((r) => r.id === id)).filter(Boolean), ...pictured])].slice(0, 3);
+    const peek = el('span', { className: 'peek' }, ...picks.map((r) => el('img', { alt: '', loading: 'lazy', src: r.thumb })));
+    const front = el('span', { className: 'front' }, el('b', {}, el('span', { textContent: c.name }), el('span', { textContent: inside.length })), c.note);
+    const b = el('button', { type: 'button', className: 'crate', onclick: () => { pickCrate(crate === c ? null : c); if (crate) $('all').scrollIntoView(); } }, peek, front);
+    b.dataset.id = c.id;
+    b.setAttribute('aria-pressed', 'false');
+    $('crates').append(b);
+  }
+}
+
+function pickCrate(c) {
+  crate = c;
+  document.querySelectorAll('.crate').forEach((b) => b.setAttribute('aria-pressed', String(!!c && b.dataset.id === c.id)));
+  $('search').value = '';
+  drawList();
+}
+
+const byArtist = (r) => plain(r.artist).replace(/^the /, '');
+const SORTS = {
+  added: (a, b) => new Date(b.dateAdded) - new Date(a.dateAdded),
+  artist: (a, b) => byArtist(a).localeCompare(byArtist(b)) || a.year - b.year,
+  new: (a, b) => b.year - a.year,
+  old: (a, b) => (a.year || 9999) - (b.year || 9999),
+};
+
+function drawList() {
+  const words = plain($('search').value).split(/\s+/).filter(Boolean);
+  const list = records
+    .filter((r) => !crate || crate.test(r))
+    .filter((r) => { const text = plain([r.artist, r.title, r.label, ...(r.style || []), ...(r.genre || [])].join(' ')); return words.every((w) => text.includes(w)); })
+    .sort(SORTS[$('sort').value]);
+  $('listTitle').textContent = crate ? crate.name : 'All ' + records.length;
+  $('count').textContent = list.length ? list.length + (list.length === 1 ? ' record' : ' records') : 'No records match that search.';
+  $('reset').hidden = !crate && !words.length;
+  $('grid').replaceChildren(...list.map((r) => el('li', {}, el('a', { href: r.discogsUrl, title: r.title }, el('span', { className: 'cover' }, art(r, true)), el('strong', { textContent: r.title }), r.artist))));
+}
+
+async function load() {
+  for (const file of ['collection.json', 'sample-collection.json']) {
     try {
-      const res = await fetch('sample-collection.json');
-      collection = await res.json();
-      console.info('Using sample-collection.json');
-    } catch (e2) {
-      console.error('Failed to load any collection data', e2);
-      document.getElementById('grid').innerHTML = '<div class="empty-state">Could not load collection data.</div>';
-      return;
-    }
+      const res = await fetch(file);
+      if (res.ok) { const data = await res.json(); if (data.length) return data; }
+    } catch (e) { /* try the next file */ }
   }
-
-  // Initial random pick seeded by ISO week so it's stable until shuffled
-  randomPick = weekSeededPick();
-
-  document.getElementById('sortSelect').addEventListener('change', (e) => {
-    currentSort = e.target.value;
-    applyFilters();
-  });
-  document.getElementById('clearFilters').addEventListener('click', () => {
-    activeFilters = { genre: null, decade: null, format: null, label: null, artist: null };
-    searchQuery = '';
-    document.getElementById('searchInput').value = '';
-    document.querySelectorAll('.filter-btn.active').forEach(b => b.classList.remove('active'));
-    applyFilters();
-  });
-
-  // Search: debounced 150ms so typing stays smooth even on big collections
-  let searchTimer;
-  document.getElementById('searchInput').addEventListener('input', (e) => {
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => {
-      searchQuery = e.target.value.trim().toLowerCase();
-      applyFilters();
-    }, 150);
-  });
-
-  renderStatsStrip();
-  renderHeroGrid();
-  renderCharts();
-  buildFilters();
-  applyFilters();
+  return [];
 }
 
-/* ---------- ISO-week-seeded initial random pick ---------- */
-function getISOWeek(date) {
-  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-  const dayNum = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  const weekNum = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-  return d.getUTCFullYear() * 100 + weekNum;
-}
-function weekSeededPick() {
-  const seed = getISOWeek(new Date());
-  return collection[seed % collection.length];
-}
+load().then((data) => {
+  if (!data.length) { $('problem').hidden = false; return; }
+  records = data.sort(SORTS.added);
+  const artists = new Set(records.map((r) => r.artist).filter((a) => !['Various', 'No Artist', 'Unknown Artist'].includes(a)));
+  $('summary').textContent = records.length + ' records by ' + artists.size + ' artists. Flip through, newest first.';
+  $('app').hidden = false;
+  drawCrates();
+  flipTo(0);
+  drawList();
 
-/* ---------- Top stats strip ---------- */
-function renderStatsStrip() {
-  const artists = new Set(collection.map(r => r.artist));
-  const years = collection.map(r => r.year).filter(Boolean);
-  const minYear = Math.min(...years);
-  const maxYear = Math.max(...years);
-  const decades = new Set(collection.map(r => Math.floor((r.year || 0) / 10) * 10).filter(Boolean));
+  $('newer').onclick = () => flipTo(at - 1);
+  $('older').onclick = () => flipTo(at + 1);
+  $('random').onclick = () => flipTo(at + 1 + Math.floor(Math.random() * Math.max(1, records.length - 1)));
+  $('search').oninput = drawList;
+  $('sort').onchange = drawList;
+  $('reset').onclick = () => { pickCrate(null); $('search').focus({ preventScroll: true }); };
 
-  document.getElementById('statsStrip').innerHTML = `
-    <div class="stat-item"><span class="stat-num">${collection.length}</span><span class="stat-lbl">Records</span></div>
-    <div class="stat-item"><span class="stat-num">${artists.size}</span><span class="stat-lbl">Artists</span></div>
-    <div class="stat-item"><span class="stat-num">${decades.size}</span><span class="stat-lbl">Decades</span></div>
-    <div class="stat-item"><span class="stat-num">${minYear}–${maxYear}</span><span class="stat-lbl">Year range</span></div>
-  `;
-}
-
-/* ---------- Hero tile grid ---------- */
-function renderHeroGrid() {
-  const tiles = [];
-
-  // 1. Random Pick (with shuffle) — filter by nothing, just opens Discogs on click
-  tiles.push({
-    key: 'random',
-    label: 'Random pick',
-    record: randomPick,
-    filter: null, // Random tile doesn't filter — opens Discogs instead
-    shuffle: true,
-    count: null
+  let startX = null;
+  $('flow').addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  $('flow').addEventListener('touchend', (e) => {
+    const moved = e.changedTouches[0].clientX - startX;
+    if (Math.abs(moved) > 40) { e.preventDefault(); flipTo(at + (moved < 0 ? 1 : -1)); }
   });
-
-  // 2. Recent Pickup — most recently added
-  const recent = [...collection].filter(r => r.dateAdded).sort((a, b) => b.dateAdded.localeCompare(a.dateAdded))[0];
-  tiles.push({
-    key: 'recent',
-    label: 'Recent pickup',
-    record: recent,
-    filter: null,
-    count: formatDateAdded(recent.dateAdded)
-  });
-
-  // 3. Top Artist
-  const artistCounts = countBy(collection.map(r => r.artist));
-  const topArtistName = Object.entries(artistCounts).sort((a, b) => b[1] - a[1])[0][0];
-  const topArtistRecord = collection.find(r => r.artist === topArtistName);
-  tiles.push({
-    key: 'artist',
-    label: 'Top artist',
-    record: topArtistRecord,
-    filter: { artist: topArtistName },
-    count: `${artistCounts[topArtistName]} records`
-  });
-
-  // 4. Top Label
-  const labelCounts = countBy(collection.map(r => r.label));
-  const topLabelName = Object.entries(labelCounts).sort((a, b) => b[1] - a[1])[0][0];
-  const topLabelRecord = collection.find(r => r.label === topLabelName);
-  tiles.push({
-    key: 'label',
-    label: 'Top label',
-    record: topLabelRecord,
-    filter: { label: topLabelName },
-    count: `${labelCounts[topLabelName]} releases`
-  });
-
-  // 5. Top Decade
-  const decadeCounts = {};
-  collection.forEach(r => {
-    const d = Math.floor((r.year || 0) / 10) * 10;
-    if (d) decadeCounts[d] = (decadeCounts[d] || 0) + 1;
-  });
-  const topDecade = Object.entries(decadeCounts).sort((a, b) => b[1] - a[1])[0][0];
-  // Pick a representative cover: a random record from that decade
-  const decadeRecords = collection.filter(r => Math.floor((r.year || 0) / 10) * 10 === +topDecade);
-  const topDecadeRecord = decadeRecords[Math.floor(Math.random() * decadeRecords.length)];
-  tiles.push({
-    key: 'decade',
-    label: 'Top decade',
-    record: topDecadeRecord,
-    filter: { decade: topDecade + 's' },
-    count: `${decadeCounts[topDecade]} in ${topDecade}s`,
-    displayTitle: `The ${topDecade}s`
-  });
-
-  // 6. Deepest Genre
-  const genreCounts = {};
-  collection.forEach(r => (r.genre || []).forEach(g => genreCounts[g] = (genreCounts[g] || 0) + 1));
-  const topGenre = Object.entries(genreCounts).sort((a, b) => b[1] - a[1])[0][0];
-  const genreRecords = collection.filter(r => (r.genre || []).includes(topGenre));
-  const topGenreRecord = genreRecords[Math.floor(Math.random() * genreRecords.length)];
-  tiles.push({
-    key: 'genre',
-    label: 'Deepest genre',
-    record: topGenreRecord,
-    filter: { genre: topGenre },
-    count: `${genreCounts[topGenre]} records`,
-    displayTitle: topGenre
-  });
-
-  // Render
-  const container = document.getElementById('heroGrid');
-  container.innerHTML = tiles.map(tile => {
-    if (!tile.record) return '';
-    const r = tile.record;
-    const displayTitle = tile.displayTitle || r.title;
-    const displaySub = tile.displayTitle
-      ? `${r.artist} — ${r.title}`
-      : (tile.key === 'artist' ? `${r.title}` : r.artist);
-    return `
-      <div class="hero-tile" data-key="${tile.key}" role="button" tabindex="0" aria-label="${escapeAttr(tile.label)}: ${escapeAttr(displayTitle)}">
-        <div class="hero-cover">
-          <div class="hero-cover-fallback"><b>${escapeHtml(r.title)}</b>${escapeHtml(r.artist)}</div>
-          <img src="${escapeAttr(r.thumb)}" alt="" loading="lazy" onerror="this.remove();"/>
-          ${tile.shuffle ? `<button class="hero-shuffle" aria-label="Shuffle random pick" data-shuffle="1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
-          </button>` : ''}
-        </div>
-        <div class="hero-label">${escapeHtml(tile.label)}${tile.count ? `<span class="count">· ${escapeHtml(tile.count)}</span>` : ''}</div>
-        <div class="hero-headline">${escapeHtml(displayTitle)}</div>
-        <div class="hero-sub">${escapeHtml(displaySub)}</div>
-      </div>
-    `;
-  }).join('');
-
-  // Wire up click handlers
-  container.querySelectorAll('.hero-tile').forEach(tileEl => {
-    const key = tileEl.dataset.key;
-    const tile = tiles.find(t => t.key === key);
-    if (!tile) return;
-
-    // Shuffle button (random tile only)
-    const shuffleBtn = tileEl.querySelector('[data-shuffle]');
-    if (shuffleBtn) {
-      shuffleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        // Pick a new random record that's different from current
-        let next;
-        do { next = collection[Math.floor(Math.random() * collection.length)]; }
-        while (next.id === randomPick.id && collection.length > 1);
-        randomPick = next;
-        renderHeroGrid();
-      });
-    }
-
-    // Main tile click
-    tileEl.addEventListener('click', (e) => {
-      if (e.target.closest('[data-shuffle]')) return;
-      if (tile.filter) {
-        // Apply the filter(s) in this tile
-        Object.assign(activeFilters, tile.filter);
-        // Update pill button active state
-        Object.entries(tile.filter).forEach(([k, v]) => {
-          document.querySelectorAll(`.filter-btn[data-key="${k}"]`).forEach(b => {
-            b.classList.toggle('active', b.dataset.value === v);
-          });
-        });
-        applyFilters();
-        // Scroll to the grid so the user sees the result
-        document.getElementById('grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else if (tile.record && tile.record.discogsUrl) {
-        // Random/recent tiles just open Discogs
-        window.open(tile.record.discogsUrl, '_blank', 'noopener');
-      }
-    });
-    // Keyboard activation
-    tileEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        tileEl.click();
-      }
-    });
-  });
-}
-
-function formatDateAdded(iso) {
-  if (!iso) return '';
-  const d = new Date(iso);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
-
-/* ---------- Charts ---------- */
-let genreChartInstance = null;
-function renderCharts() {
-  const genreCounts = {};
-  collection.forEach(r => (r.genre || []).forEach(g => genreCounts[g] = (genreCounts[g] || 0) + 1));
-  const sortedGenres = Object.entries(genreCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
-  if (genreChartInstance) genreChartInstance.destroy();
-  genreChartInstance = new Chart(document.getElementById('genreChart'), {
-    type: 'doughnut',
-    data: {
-      labels: sortedGenres.map(g => g[0]),
-      datasets: [{
-        data: sortedGenres.map(g => g[1]),
-        backgroundColor: ['#cc1a2b', '#1a3a6b', '#8b1a1a', '#6b6560', '#c99a5b', '#3a6b1a'],
-        borderColor: '#f7f4f0',
-        borderWidth: 2
-      }]
-    },
-    options: {
-      plugins: { legend: { position: 'right', labels: { font: { family: 'DM Sans', size: 11 }, color: '#6b6560', boxWidth: 10 } } },
-      cutout: '55%'
-    }
-  });
-
-  const decadeCounts = {};
-  collection.forEach(r => {
-    const d = Math.floor((r.year || 0) / 10) * 10;
-    if (d) decadeCounts[d] = (decadeCounts[d] || 0) + 1;
-  });
-  const maxD = Math.max(...Object.values(decadeCounts));
-  document.getElementById('decadeBars').innerHTML = Object.entries(decadeCounts)
-    .sort((a, b) => a[0] - b[0])
-    .map(([d, n]) => `
-      <div class="bar-row">
-        <div class="bar-row-label"><span>${d}s</span><b>${n}</b></div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(n/maxD)*100}%"></div></div>
-      </div>
-    `).join('');
-}
-
-/* ---------- Filter pills ---------- */
-function buildFilters() {
-  const genres = unique(collection.flatMap(r => r.genre || [])).sort();
-  const decades = unique(collection.map(r => Math.floor((r.year || 0) / 10) * 10 + 's').filter(d => d !== '0s')).sort();
-  const formats = unique(collection.map(r => r.format)).sort();
-  const labels = topN(countBy(collection.map(r => r.label)), 20);
-
-  renderFilterGroup('genreFilters', genres, 'genre');
-  renderFilterGroup('decadeFilters', decades, 'decade');
-  renderFilterGroup('formatFilters', formats, 'format');
-  renderFilterGroup('labelFilters', labels, 'label');
-}
-
-function topN(counts, n) {
-  return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, n).map(e => e[0]);
-}
-
-function renderFilterGroup(containerId, values, key) {
-  const container = document.getElementById(containerId);
-  container.innerHTML = values.map(v => `<button class="filter-btn" data-key="${key}" data-value="${escapeAttr(v)}">${escapeHtml(v)}</button>`).join('');
-  container.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const { key, value } = btn.dataset;
-      if (activeFilters[key] === value) {
-        activeFilters[key] = null;
-        btn.classList.remove('active');
-      } else {
-        activeFilters[key] = value;
-        container.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      }
-      applyFilters();
-    });
-  });
-}
-
-/* ---------- Apply filters + sort + render ---------- */
-function applyFilters() {
-  const filtered = collection.filter(r => {
-    if (activeFilters.genre && !(r.genre || []).includes(activeFilters.genre)) return false;
-    if (activeFilters.decade) {
-      const dec = Math.floor((r.year || 0) / 10) * 10 + 's';
-      if (dec !== activeFilters.decade) return false;
-    }
-    if (activeFilters.format && r.format !== activeFilters.format) return false;
-    if (activeFilters.label && r.label !== activeFilters.label) return false;
-    if (activeFilters.artist && r.artist !== activeFilters.artist) return false;
-    if (searchQuery) {
-      const haystack = `${r.artist} ${r.title}`.toLowerCase();
-      if (!haystack.includes(searchQuery)) return false;
-    }
-    return true;
-  });
-  sortRecords(filtered, currentSort);
-  renderGrid(filtered);
-  renderActiveChips();
-  document.getElementById('resultCount').textContent = filtered.length;
-  // Hide hero tiles + collapsible filters while a search is active
-  document.querySelector('.page').classList.toggle('searching', !!searchQuery);
-}
-
-function sortRecords(arr, mode) {
-  const primaryGenre = r => (r.genre && r.genre[0]) || 'zzz';
-  const decadeOf = r => Math.floor((r.year || 0) / 10) * 10;
-  const dateAdded = r => r.dateAdded || '';
-  const byArtist = (a, b) => a.artist.localeCompare(b.artist, 'en', { sensitivity: 'base' });
-  const byTitle = (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
-  switch (mode) {
-    case 'added-desc': arr.sort((a, b) => dateAdded(b).localeCompare(dateAdded(a)) || byArtist(a, b)); break;
-    case 'added-asc':  arr.sort((a, b) => dateAdded(a).localeCompare(dateAdded(b)) || byArtist(a, b)); break;
-    case 'year-desc':  arr.sort((a, b) => (b.year || 0) - (a.year || 0) || byArtist(a, b)); break;
-    case 'year-asc':   arr.sort((a, b) => (a.year || 0) - (b.year || 0) || byArtist(a, b)); break;
-    case 'artist-asc': arr.sort((a, b) => byArtist(a, b) || byTitle(a, b)); break;
-    case 'genre-asc':  arr.sort((a, b) => primaryGenre(a).localeCompare(primaryGenre(b)) || byArtist(a, b)); break;
-    case 'decade-desc':arr.sort((a, b) => decadeOf(b) - decadeOf(a) || byArtist(a, b)); break;
-    case 'decade-asc': arr.sort((a, b) => decadeOf(a) - decadeOf(b) || byArtist(a, b)); break;
-  }
-}
-
-/* ---------- Active-filter chips ---------- */
-function renderActiveChips() {
-  const container = document.getElementById('activeFilters');
-  const chips = [];
-  if (searchQuery) chips.push({ key: '__search', value: `“${searchQuery}”` });
-  Object.entries(activeFilters).forEach(([k, v]) => {
-    if (v) chips.push({ key: k, value: v });
-  });
-  container.innerHTML = chips.map(c => `<button class="active-chip" data-key="${c.key}" data-value="${escapeAttr(c.value)}"><span>${escapeHtml(c.value)}</span><span class="x">×</span></button>`).join('');
-  container.querySelectorAll('.active-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const key = chip.dataset.key;
-      if (key === '__search') {
-        searchQuery = '';
-        document.getElementById('searchInput').value = '';
-      } else {
-        activeFilters[key] = null;
-        document.querySelectorAll(`.filter-btn[data-key="${key}"]`).forEach(b => b.classList.remove('active'));
-      }
-      applyFilters();
-    });
-  });
-}
-
-/* ---------- Main grid ---------- */
-function renderGrid(items) {
-  const grid = document.getElementById('grid');
-  if (!items.length) {
-    grid.innerHTML = '<div class="empty-state">No records match those filters.</div>';
-    return;
-  }
-  grid.innerHTML = items.map(r => `
-    <a class="album" href="${escapeAttr(r.discogsUrl || '#')}" target="_blank" rel="noopener" aria-label="${escapeAttr(r.artist)} — ${escapeAttr(r.title)}">
-      <div class="album-fallback"><b>${escapeHtml(r.title)}</b>${escapeHtml(r.artist)}</div>
-      <img src="${escapeAttr(r.thumb)}" alt="" loading="lazy" onerror="this.remove();"/>
-      <div class="album-overlay">
-        <span class="album-artist">${escapeHtml(r.artist)}</span>
-        <span class="album-title">${escapeHtml(r.title)}</span>
-        <span class="album-year">${r.year || ''}</span>
-      </div>
-    </a>
-  `).join('');
-}
-
-/* ---------- Utilities ---------- */
-function unique(arr) { return [...new Set(arr)].filter(Boolean); }
-function countBy(arr) { return arr.reduce((a, v) => (a[v] = (a[v] || 0) + 1, a), {}); }
-function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
-function escapeAttr(s) { return escapeHtml(s); }
-
-init();
+});
 </script>
 </body>
 </html>
