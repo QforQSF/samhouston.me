@@ -1,5 +1,994 @@
 [
   {
+    "id": 2386283,
+    "artist": "Wavves",
+    "title": "King Of The Beach",
+    "year": 2010,
+    "genre": [
+      "Rock",
+      "Pop"
+    ],
+    "style": [
+      "Surf",
+      "Psychedelic Rock",
+      "Lo-Fi",
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Fat Possum Records",
+    "thumb": "covers/2386283.jpg",
+    "discogsUrl": "https://www.discogs.com/release/2386283",
+    "dateAdded": "2026-12-02T20:39:52-08:00"
+  },
+  {
+    "id": 14908329,
+    "artist": "Various",
+    "title": "The Rocky Horror Picture Show Audience Par-Tic-I-Pation Album: The Original Soundtrack To The Original Soundtrack From The Original Movie",
+    "year": 1987,
+    "genre": [
+      "Non-Music",
+      "Stage & Screen"
+    ],
+    "style": [
+      "Soundtrack",
+      "Dialogue",
+      "Comedy"
+    ],
+    "format": "Vinyl",
+    "label": "Ode Records",
+    "thumb": "covers/14908329.jpg",
+    "discogsUrl": "https://www.discogs.com/release/14908329",
+    "dateAdded": "2026-11-15T18:48:25-08:00"
+  },
+  {
+    "id": 35182258,
+    "artist": "The Story So Far",
+    "title": "I Want To Disappear In The USA",
+    "year": 2025,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock",
+      "Pop Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Oak Grove Records",
+    "thumb": "covers/35182258.jpg",
+    "discogsUrl": "https://www.discogs.com/release/35182258",
+    "dateAdded": "2026-11-15T18:47:32-08:00"
+  },
+  {
+    "id": 38931625,
+    "artist": "Travis Barker",
+    "title": "Give The Drummer Some",
+    "year": 2026,
+    "genre": [
+      "Hip Hop",
+      "Rock"
+    ],
+    "style": [],
+    "format": "Vinyl",
+    "label": "Interscope Records",
+    "thumb": "covers/38931625.jpg",
+    "discogsUrl": "https://www.discogs.com/release/38931625",
+    "dateAdded": "2026-11-15T18:46:12-08:00"
+  },
+  {
+    "id": 12243433,
+    "artist": "The Interrupters",
+    "title": "Fight The Good Fight",
+    "year": 2018,
+    "genre": [
+      "Rock",
+      "Reggae"
+    ],
+    "style": [
+      "Punk",
+      "Ska"
+    ],
+    "format": "Vinyl",
+    "label": "Hellcat Records",
+    "thumb": "covers/12243433.jpg",
+    "discogsUrl": "https://www.discogs.com/release/12243433",
+    "dateAdded": "2026-11-15T18:44:11-08:00"
+  },
+  {
+    "id": 33684396,
+    "artist": "Teen Mortgage",
+    "title": "Devil Ultrasonic Dream",
+    "year": 2025,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk",
+      "Garage Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Roadrunner Records",
+    "thumb": "covers/33684396.jpg",
+    "discogsUrl": "https://www.discogs.com/release/33684396",
+    "dateAdded": "2026-11-15T18:43:00-08:00"
+  },
+  {
+    "id": 1511689,
+    "artist": "Janis Joplin",
+    "title": "Joplin In Concert",
+    "year": 1972,
+    "genre": [
+      "Rock",
+      "Blues"
+    ],
+    "style": [
+      "Blues Rock",
+      "Soul"
+    ],
+    "format": "Vinyl",
+    "label": "Columbia",
+    "thumb": "covers/1511689.jpg",
+    "discogsUrl": "https://www.discogs.com/release/1511689",
+    "dateAdded": "2026-11-15T18:40:57-08:00"
+  },
+  {
+    "id": 31768115,
+    "artist": "Aphex Twin",
+    "title": "Selected Ambient Works Volume II",
+    "year": 2024,
+    "genre": [
+      "Electronic"
+    ],
+    "style": [
+      "Ambient",
+      "Experimental"
+    ],
+    "format": "Vinyl",
+    "label": "Warp Records",
+    "thumb": "covers/31768115.jpg",
+    "discogsUrl": "https://www.discogs.com/release/31768115",
+    "dateAdded": "2026-11-15T18:38:49-08:00"
+  },
+  {
+    "id": 35935414,
+    "artist": "Adolescents",
+    "title": "Adolescents ",
+    "year": 2025,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk",
+      "Hardcore"
+    ],
+    "format": "Vinyl",
+    "label": "Munster Records",
+    "thumb": "covers/35935414.jpg",
+    "discogsUrl": "https://www.discogs.com/release/35935414",
+    "dateAdded": "2026-11-15T18:37:07-08:00"
+  },
+  {
+    "id": 38881809,
+    "artist": "Blink-182",
+    "title": "Take Off Your Pants And Jacket",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Pop Punk",
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Geffen Records",
+    "thumb": "covers/38881809.jpg",
+    "discogsUrl": "https://www.discogs.com/release/38881809",
+    "dateAdded": "2026-11-15T18:34:27-08:00"
+  },
+  {
+    "id": 38810334,
+    "artist": "No Pressure",
+    "title": "NP Style",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk",
+      "Pop Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Triple-B Records",
+    "thumb": "covers/38810334.jpg",
+    "discogsUrl": "https://www.discogs.com/release/38810334",
+    "dateAdded": "2026-11-15T18:33:40-08:00"
+  },
+  {
+    "id": 6939080,
+    "artist": "Joyce Manor",
+    "title": "Never Hungover Again",
+    "year": 2014,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Pop Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Epitaph",
+    "thumb": "covers/6939080.jpg",
+    "discogsUrl": "https://www.discogs.com/release/6939080",
+    "dateAdded": "2026-11-15T18:33:05-08:00"
+  },
+  {
+    "id": 20068459,
+    "artist": "Joyce Manor",
+    "title": "Joyce Manor",
+    "year": 2021,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Asian Man Records",
+    "thumb": "covers/20068459.jpg",
+    "discogsUrl": "https://www.discogs.com/release/20068459",
+    "dateAdded": "2026-11-15T18:30:20-08:00"
+  },
+  {
+    "id": 30150737,
+    "artist": "Teens in Trouble",
+    "title": "What's Mine",
+    "year": 2024,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock",
+      "Indie Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Asian Man Records",
+    "thumb": "covers/30150737.jpg",
+    "discogsUrl": "https://www.discogs.com/release/30150737",
+    "dateAdded": "2026-11-15T18:29:22-08:00"
+  },
+  {
+    "id": 27673092,
+    "artist": "Slapstick",
+    "title": "Slapstick",
+    "year": 2023,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk",
+      "Ska"
+    ],
+    "format": "Vinyl",
+    "label": "Asian Man Records",
+    "thumb": "covers/27673092.jpg",
+    "discogsUrl": "https://www.discogs.com/release/27673092",
+    "dateAdded": "2026-11-15T18:28:13-08:00"
+  },
+  {
+    "id": 29022979,
+    "artist": "Papa Roach",
+    "title": "Infest",
+    "year": 2023,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock",
+      "Nu Metal"
+    ],
+    "format": "Vinyl",
+    "label": "Geffen Records",
+    "thumb": "covers/29022979.jpg",
+    "discogsUrl": "https://www.discogs.com/release/29022979",
+    "dateAdded": "2026-11-15T18:27:28-08:00"
+  },
+  {
+    "id": 29106535,
+    "artist": "Nirvana",
+    "title": "Nirvana",
+    "year": 2015,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Grunge",
+      "Alternative Rock"
+    ],
+    "format": "Vinyl",
+    "label": "DGC",
+    "thumb": "covers/29106535.jpg",
+    "discogsUrl": "https://www.discogs.com/release/29106535",
+    "dateAdded": "2026-11-15T18:25:59-08:00"
+  },
+  {
+    "id": 14394149,
+    "artist": "Orville Peck",
+    "title": "Pony",
+    "year": 2019,
+    "genre": [
+      "Rock",
+      "Folk, World, & Country"
+    ],
+    "style": [
+      "Country Rock",
+      "Indie Rock",
+      "Alternative Rock",
+      "Shoegaze"
+    ],
+    "format": "Vinyl",
+    "label": "Sub Pop",
+    "thumb": "covers/14394149.jpg",
+    "discogsUrl": "https://www.discogs.com/release/14394149",
+    "dateAdded": "2026-11-15T18:23:44-08:00"
+  },
+  {
+    "id": 7089763,
+    "artist": "Matt Skiba And The Sekrets",
+    "title": "Kuts",
+    "year": 2015,
+    "genre": [
+      "Rock"
+    ],
+    "style": [],
+    "format": "Vinyl",
+    "label": "Superball Music",
+    "thumb": "covers/7089763.jpg",
+    "discogsUrl": "https://www.discogs.com/release/7089763",
+    "dateAdded": "2026-10-10T21:21:07-07:00"
+  },
+  {
+    "id": 38140365,
+    "artist": "Ogikubo Station",
+    "title": "Flee This Town",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Folk Rock",
+      "Pop Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Asian Man Records",
+    "thumb": "covers/38140365.jpg",
+    "discogsUrl": "https://www.discogs.com/release/38140365",
+    "dateAdded": "2026-10-08T18:09:00-07:00"
+  },
+  {
+    "id": 6468529,
+    "artist": "Taking Back Sunday",
+    "title": "Where You Want To Be",
+    "year": 2014,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Victory Records",
+    "thumb": "covers/6468529.jpg",
+    "discogsUrl": "https://www.discogs.com/release/6468529",
+    "dateAdded": "2026-10-08T18:06:36-07:00"
+  },
+  {
+    "id": 3884631,
+    "artist": "Dan Andriano In The Emergency Room",
+    "title": "Of Peace, Quiet And Monsters",
+    "year": 2012,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Acoustic"
+    ],
+    "format": "Vinyl",
+    "label": "Asian Man Records",
+    "thumb": "covers/3884631.jpg",
+    "discogsUrl": "https://www.discogs.com/release/3884631",
+    "dateAdded": "2026-10-08T18:06:09-07:00"
+  },
+  {
+    "id": 9702892,
+    "artist": "Kamala & The Karnivores",
+    "title": "Girl Band",
+    "year": 2017,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "1986'd Music Industries",
+    "thumb": "covers/9702892.jpg",
+    "discogsUrl": "https://www.discogs.com/release/9702892",
+    "dateAdded": "2026-10-08T18:04:39-07:00"
+  },
+  {
+    "id": 38543679,
+    "artist": "Rachel Anne Accurso",
+    "title": "I’m So Happy",
+    "year": 2026,
+    "genre": [
+      "Children's"
+    ],
+    "style": [
+      "Educational",
+      "Lullaby",
+      "Nursery Rhymes",
+      "Story"
+    ],
+    "format": "Vinyl",
+    "label": "Songs For Littles, LLC",
+    "thumb": "covers/38543679.jpg",
+    "discogsUrl": "https://www.discogs.com/release/38543679",
+    "dateAdded": "2026-10-08T18:03:19-07:00"
+  },
+  {
+    "id": 38632140,
+    "artist": "New Found Glory",
+    "title": "Sticks and Stones",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Pop Punk",
+      "Pop Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Geffen Records",
+    "thumb": "",
+    "discogsUrl": "https://www.discogs.com/release/38632140",
+    "dateAdded": "2026-10-08T18:02:42-07:00"
+  },
+  {
+    "id": 38277792,
+    "artist": "The Linda Lindas",
+    "title": "Gotta Get Out",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Reprise Records",
+    "thumb": "covers/38277792.jpg",
+    "discogsUrl": "https://www.discogs.com/release/38277792",
+    "dateAdded": "2026-10-08T18:02:03-07:00"
+  },
+  {
+    "id": 38414853,
+    "artist": "Blink-182",
+    "title": "First Date / The Rock Show",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Pop Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Geffen Records",
+    "thumb": "covers/38414853.jpg",
+    "discogsUrl": "https://www.discogs.com/release/38414853",
+    "dateAdded": "2026-10-08T18:01:12-07:00"
+  },
+  {
+    "id": 9776936,
+    "artist": "Let's Go Bowling",
+    "title": "Mr. Twist",
+    "year": 2017,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Ska"
+    ],
+    "format": "Vinyl",
+    "label": "Asian Man Records",
+    "thumb": "covers/9776936.jpg",
+    "discogsUrl": "https://www.discogs.com/release/9776936",
+    "dateAdded": "2026-10-08T17:59:35-07:00"
+  },
+  {
+    "id": 5418602,
+    "artist": "Phantogram",
+    "title": "Voices",
+    "year": 2014,
+    "genre": [
+      "Electronic"
+    ],
+    "style": [
+      "Synth-pop"
+    ],
+    "format": "Vinyl",
+    "label": "Republic Records",
+    "thumb": "covers/5418602.jpg",
+    "discogsUrl": "https://www.discogs.com/release/5418602",
+    "dateAdded": "2026-09-12T21:19:21-07:00"
+  },
+  {
+    "id": 38200002,
+    "artist": "Cut Copy",
+    "title": "In Ghost Colours",
+    "year": 2026,
+    "genre": [
+      "Electronic",
+      "Pop"
+    ],
+    "style": [
+      "Electro",
+      "Synth-pop"
+    ],
+    "format": "Vinyl",
+    "label": "Modular Recordings",
+    "thumb": "covers/38200002.jpg",
+    "discogsUrl": "https://www.discogs.com/release/38200002",
+    "dateAdded": "2026-09-12T21:17:59-07:00"
+  },
+  {
+    "id": 38300643,
+    "artist": "Ecca Vandal",
+    "title": "Looking For People To Unfollow",
+    "year": 2026,
+    "genre": [
+      "Hip Hop",
+      "Jazz",
+      "Rock"
+    ],
+    "style": [],
+    "format": "Vinyl",
+    "label": "Loma Vista",
+    "thumb": "covers/38300643.jpg",
+    "discogsUrl": "https://www.discogs.com/release/38300643",
+    "dateAdded": "2026-09-12T21:17:10-07:00"
+  },
+  {
+    "id": 37535985,
+    "artist": "Run The Jewels",
+    "title": "Run The Jewels 2",
+    "year": 2026,
+    "genre": [
+      "Hip Hop"
+    ],
+    "style": [
+      "Conscious",
+      "Hardcore Hip-Hop"
+    ],
+    "format": "Vinyl",
+    "label": "Seeker Music",
+    "thumb": "covers/37535985.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37535985",
+    "dateAdded": "2026-09-12T21:16:24-07:00"
+  },
+  {
+    "id": 16244388,
+    "artist": "Pearl Jam",
+    "title": "Ten",
+    "year": 2020,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock",
+      "Grunge"
+    ],
+    "format": "Vinyl",
+    "label": "Epic Associated",
+    "thumb": "covers/16244388.jpg",
+    "discogsUrl": "https://www.discogs.com/release/16244388",
+    "dateAdded": "2026-08-18T14:51:42-07:00"
+  },
+  {
+    "id": 37952025,
+    "artist": "The Strokes",
+    "title": "Reality Awaits",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock"
+    ],
+    "format": "Vinyl",
+    "label": "RCA",
+    "thumb": "covers/37952025.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37952025",
+    "dateAdded": "2026-07-28T19:50:16-07:00"
+  },
+  {
+    "id": 36337357,
+    "artist": "Panic! At The Disco",
+    "title": "A Fever You Can't Sweat Out",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock",
+      "Emo"
+    ],
+    "format": "Vinyl",
+    "label": "Decaydance",
+    "thumb": "covers/36337357.jpg",
+    "discogsUrl": "https://www.discogs.com/release/36337357",
+    "dateAdded": "2026-07-28T19:48:53-07:00"
+  },
+  {
+    "id": 10763691,
+    "artist": "Queens Of The Stone Age",
+    "title": "Villains",
+    "year": 2017,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock",
+      "Hard Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Matador",
+    "thumb": "covers/10763691.jpg",
+    "discogsUrl": "https://www.discogs.com/release/10763691",
+    "dateAdded": "2026-07-28T19:47:44-07:00"
+  },
+  {
+    "id": 29459938,
+    "artist": "Cocteau Twins",
+    "title": "Four-Calendar Café",
+    "year": 2024,
+    "genre": [
+      "Electronic",
+      "Rock",
+      "Pop"
+    ],
+    "style": [
+      "Alternative Rock",
+      "Downtempo",
+      "Ethereal"
+    ],
+    "format": "Vinyl",
+    "label": "4AD",
+    "thumb": "covers/29459938.jpg",
+    "discogsUrl": "https://www.discogs.com/release/29459938",
+    "dateAdded": "2026-07-09T19:39:54-07:00"
+  },
+  {
+    "id": 36771490,
+    "artist": "Supergrass",
+    "title": "I Should Coco",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Indie Rock",
+      "Britpop"
+    ],
+    "format": "Vinyl",
+    "label": "BMG",
+    "thumb": "covers/36771490.jpg",
+    "discogsUrl": "https://www.discogs.com/release/36771490",
+    "dateAdded": "2026-07-09T19:39:39-07:00"
+  },
+  {
+    "id": 4188172,
+    "artist": "Dire Straits",
+    "title": "Brothers In Arms",
+    "year": 1985,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "AOR",
+      "Pop Rock",
+      "Blues Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Warner Bros. Records",
+    "thumb": "covers/4188172.jpg",
+    "discogsUrl": "https://www.discogs.com/release/4188172",
+    "dateAdded": "2026-07-09T19:37:58-07:00"
+  },
+  {
+    "id": 4228036,
+    "artist": "Incubus",
+    "title": "Morning View",
+    "year": 2013,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Indie Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Epic",
+    "thumb": "covers/4228036.jpg",
+    "discogsUrl": "https://www.discogs.com/release/4228036",
+    "dateAdded": "2026-07-09T19:34:53-07:00"
+  },
+  {
+    "id": 37727826,
+    "artist": "Grumpster",
+    "title": "Honeydew",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Asian Man Records",
+    "thumb": "covers/37727826.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37727826",
+    "dateAdded": "2026-07-06T17:14:22-07:00"
+  },
+  {
+    "id": 36352612,
+    "artist": "Various",
+    "title": "Gimme Shelter: Songs For LA Fire Relief",
+    "year": 2025,
+    "genre": [
+      "Electronic",
+      "Rock",
+      "Pop",
+      "Folk, World, & Country"
+    ],
+    "style": [
+      "Baroque Pop",
+      "Electroclash"
+    ],
+    "format": "Vinyl",
+    "label": "Flood Magazine",
+    "thumb": "covers/36352612.jpg",
+    "discogsUrl": "https://www.discogs.com/release/36352612",
+    "dateAdded": "2026-07-06T17:13:06-07:00"
+  },
+  {
+    "id": 37602669,
+    "artist": "Angine De Poitrine",
+    "title": "Vol.1",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Psychedelic Rock",
+      "Math Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Spectacles Bonzaï",
+    "thumb": "covers/37602669.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37602669",
+    "dateAdded": "2026-07-06T17:11:41-07:00"
+  },
+  {
+    "id": 37602717,
+    "artist": "Angine De Poitrine",
+    "title": "Vol. II",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Psychedelic Rock",
+      "Math Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Spectacles Bonzaï",
+    "thumb": "covers/37602717.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37602717",
+    "dateAdded": "2026-07-06T17:11:03-07:00"
+  },
+  {
+    "id": 33006489,
+    "artist": "Alien Ant Farm",
+    "title": "TruANT",
+    "year": 2025,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Hard Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Music On Vinyl",
+    "thumb": "covers/33006489.jpg",
+    "discogsUrl": "https://www.discogs.com/release/33006489",
+    "dateAdded": "2026-07-06T17:10:18-07:00"
+  },
+  {
+    "id": 37285785,
+    "artist": "Basement",
+    "title": "Wired",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Run For Cover Records",
+    "thumb": "covers/37285785.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37285785",
+    "dateAdded": "2026-07-06T17:09:53-07:00"
+  },
+  {
+    "id": 21387619,
+    "artist": "Motion City Soundtrack",
+    "title": "Commit This To Memory",
+    "year": 2021,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Pop Punk",
+      "Alternative Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Epitaph",
+    "thumb": "covers/21387619.jpg",
+    "discogsUrl": "https://www.discogs.com/release/21387619",
+    "dateAdded": "2026-07-06T17:07:31-07:00"
+  },
+  {
+    "id": 37613466,
+    "artist": "AFI",
+    "title": "Decemberunderground",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Emo",
+      "Alternative Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Interscope Records",
+    "thumb": "covers/37613466.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37613466",
+    "dateAdded": "2026-07-06T17:05:54-07:00"
+  },
+  {
+    "id": 5658539,
+    "artist": "Various",
+    "title": "Spuds MacKenzie's Party Faves",
+    "year": 1988,
+    "genre": [
+      "Rock",
+      "Pop"
+    ],
+    "style": [],
+    "format": "Vinyl",
+    "label": "Capitol Records",
+    "thumb": "covers/5658539.jpg",
+    "discogsUrl": "https://www.discogs.com/release/5658539",
+    "dateAdded": "2026-07-06T17:04:25-07:00"
+  },
+  {
+    "id": 25711453,
+    "artist": "The Breeders",
+    "title": "Last Splash",
+    "year": 2018,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock"
+    ],
+    "format": "Vinyl",
+    "label": "4AD",
+    "thumb": "covers/25711453.jpg",
+    "discogsUrl": "https://www.discogs.com/release/25711453",
+    "dateAdded": "2026-07-06T17:03:34-07:00"
+  },
+  {
+    "id": 30199973,
+    "artist": "Weezer",
+    "title": "Weezer",
+    "year": 0,
+    "genre": [
+      "Rock",
+      "Pop"
+    ],
+    "style": [
+      "Power Pop",
+      "Alternative Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Geffen Records",
+    "thumb": "covers/30199973.jpg",
+    "discogsUrl": "https://www.discogs.com/release/30199973",
+    "dateAdded": "2026-07-06T17:02:42-07:00"
+  },
+  {
+    "id": 6761937,
+    "artist": "Rancid",
+    "title": "Indestructible",
+    "year": 2015,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Ska",
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Hellcat Records",
+    "thumb": "covers/6761937.jpg",
+    "discogsUrl": "https://www.discogs.com/release/6761937",
+    "dateAdded": "2026-07-06T17:02:09-07:00"
+  },
+  {
+    "id": 8083608,
+    "artist": "Rancid",
+    "title": "...And Out Come The Wolves",
+    "year": 2015,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk",
+      "Ska"
+    ],
+    "format": "Vinyl",
+    "label": "Epitaph",
+    "thumb": "covers/8083608.jpg",
+    "discogsUrl": "https://www.discogs.com/release/8083608",
+    "dateAdded": "2026-07-06T17:01:20-07:00"
+  },
+  {
+    "id": 24292574,
+    "artist": "The Mountain Goats",
+    "title": "Tallahassee",
+    "year": 0,
+    "genre": [
+      "Rock",
+      "Folk, World, & Country"
+    ],
+    "style": [
+      "Folk Rock",
+      "Indie Rock"
+    ],
+    "format": "Vinyl",
+    "label": "4AD",
+    "thumb": "covers/24292574.jpg",
+    "discogsUrl": "https://www.discogs.com/release/24292574",
+    "dateAdded": "2026-07-06T17:00:32-07:00"
+  },
+  {
+    "id": 6571072,
+    "artist": "The Charlie Daniels Band",
+    "title": "Million Mile Reflections",
+    "year": 1979,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Country Rock",
+      "Southern Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Epic",
+    "thumb": "covers/6571072.jpg",
+    "discogsUrl": "https://www.discogs.com/release/6571072",
+    "dateAdded": "2026-07-06T16:59:32-07:00"
+  },
+  {
     "id": 8541806,
     "artist": "The Jimi Hendrix Experience",
     "title": "Are You Experienced",
@@ -71,7 +1060,7 @@
     "dateAdded": "2026-07-03T11:40:27-07:00"
   },
   {
-    "id": 37476591,
+    "id": 37465635,
     "artist": "Kirby Lauryen",
     "title": "Miss Black America",
     "year": 2026,
@@ -85,8 +1074,8 @@
     ],
     "format": "Vinyl",
     "label": "Diamond West",
-    "thumb": "covers/37476591.jpg",
-    "discogsUrl": "https://www.discogs.com/release/37476591",
+    "thumb": "covers/37465635.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37465635",
     "dateAdded": "2026-07-03T11:39:32-07:00"
   },
   {
@@ -552,7 +1541,9 @@
     "style": [
       "Abstract",
       "Leftfield",
-      "Experimental"
+      "Experimental",
+      "Glitch",
+      "Folk"
     ],
     "format": "Vinyl",
     "label": "Temporary Residence Limited",
@@ -727,7 +1718,7 @@
     "id": 34596328,
     "artist": "Aphex Twin",
     "title": "Selected Ambient Works 85-92",
-    "year": 0,
+    "year": 2025,
     "genre": [
       "Electronic"
     ],
@@ -1187,7 +2178,7 @@
     "id": 510753,
     "artist": "Donovan",
     "title": "Donovan's Greatest Hits",
-    "year": 1979,
+    "year": 0,
     "genre": [
       "Rock"
     ],
@@ -2031,7 +3022,7 @@
     "id": 31803269,
     "artist": "Blink-182",
     "title": "Blink-182",
-    "year": 0,
+    "year": 2016,
     "genre": [
       "Rock"
     ],
@@ -2392,7 +3383,7 @@
     ],
     "format": "Vinyl",
     "label": "Asian Man Records",
-    "thumb": "covers/4835960.jpg",
+    "thumb": "",
     "discogsUrl": "https://www.discogs.com/release/4835960",
     "dateAdded": "2025-10-26T15:21:40-07:00"
   },
@@ -3776,7 +4767,7 @@
   {
     "id": 20918182,
     "artist": "JARV IS...",
-    "title": "REMIX ED...",
+    "title": "Remix Ed...",
     "year": 2021,
     "genre": [
       "Electronic",
