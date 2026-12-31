@@ -1,5 +1,335 @@
 [
   {
+    "id": 8539133,
+    "artist": "Dr. Demento",
+    "title": "Dr. Demento's Dementia Royale",
+    "year": 1980,
+    "genre": [
+      "Rock",
+      "Non-Music"
+    ],
+    "style": [
+      "Rock & Roll",
+      "Comedy",
+      "Parody"
+    ],
+    "format": "Vinyl",
+    "label": "Rhino Records",
+    "thumb": "covers/8539133.jpg",
+    "discogsUrl": "https://www.discogs.com/release/8539133",
+    "dateAdded": "2026-12-31T14:13:08-08:00"
+  },
+  {
+    "id": 3554025,
+    "artist": "Gary Clark Jr.",
+    "title": "Presents HWUL Raw Cuts Vol. I",
+    "year": 2012,
+    "genre": [
+      "Rock",
+      "Blues",
+      "Pop"
+    ],
+    "style": [
+      "Alternative Rock",
+      "Blues Rock",
+      "Psychedelic Rock",
+      "Classic Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Warner Bros. Records",
+    "thumb": "covers/3554025.jpg",
+    "discogsUrl": "https://www.discogs.com/release/3554025",
+    "dateAdded": "2026-12-31T14:10:44-08:00"
+  },
+  {
+    "id": 1671466,
+    "artist": "Meat Loaf",
+    "title": "Bat Out Of Hell",
+    "year": 0,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Pop Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Epic",
+    "thumb": "covers/1671466.jpg",
+    "discogsUrl": "https://www.discogs.com/release/1671466",
+    "dateAdded": "2026-12-31T14:10:03-08:00"
+  },
+  {
+    "id": 37938102,
+    "artist": "Electric Light Orchestra",
+    "title": "ELO's Greatest Hits",
+    "year": 1979,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Pop Rock",
+      "Symphonic Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Jet Records",
+    "thumb": "covers/37938102.jpg",
+    "discogsUrl": "https://www.discogs.com/release/37938102",
+    "dateAdded": "2026-12-31T14:09:10-08:00"
+  },
+  {
+    "id": 1651179,
+    "artist": "The Distillers",
+    "title": "Sing Sing Death House",
+    "year": 2008,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Hellcat Records",
+    "thumb": "covers/1651179.jpg",
+    "discogsUrl": "https://www.discogs.com/release/1651179",
+    "dateAdded": "2026-12-31T14:07:50-08:00"
+  },
+  {
+    "id": 14951980,
+    "artist": "Dolly Parton",
+    "title": "Just The Way I Am",
+    "year": 0,
+    "genre": [
+      "Folk, World, & Country"
+    ],
+    "style": [
+      "Country"
+    ],
+    "format": "Vinyl",
+    "label": "Pickwick",
+    "thumb": "covers/14951980.jpg",
+    "discogsUrl": "https://www.discogs.com/release/14951980",
+    "dateAdded": "2026-12-31T14:00:01-08:00"
+  },
+  {
+    "id": 6737665,
+    "artist": "Dolly Parton",
+    "title": "Greatest Hits",
+    "year": 0,
+    "genre": [
+      "Rock",
+      "Folk, World, & Country"
+    ],
+    "style": [
+      "Country",
+      "Pop Rock",
+      "Country Rock"
+    ],
+    "format": "Vinyl",
+    "label": "RCA Victor",
+    "thumb": "covers/6737665.jpg",
+    "discogsUrl": "https://www.discogs.com/release/6737665",
+    "dateAdded": "2026-12-31T13:58:54-08:00"
+  },
+  {
+    "id": 39150807,
+    "artist": "They Might Be Giants",
+    "title": "Live On KEXP",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Idlewild Recordings",
+    "thumb": "covers/39150807.jpg",
+    "discogsUrl": "https://www.discogs.com/release/39150807",
+    "dateAdded": "2026-12-31T13:46:38-08:00"
+  },
+  {
+    "id": 39150924,
+    "artist": "Labi Siffre",
+    "title": "Remember My Song",
+    "year": 2026,
+    "genre": [
+      "Funk / Soul",
+      "Pop"
+    ],
+    "style": [
+      "Soul",
+      "Funk"
+    ],
+    "format": "Vinyl",
+    "label": "Demon Records",
+    "thumb": "covers/39150924.jpg",
+    "discogsUrl": "https://www.discogs.com/release/39150924",
+    "dateAdded": "2026-12-31T13:46:03-08:00"
+  },
+  {
+    "id": 39083076,
+    "artist": "Sparta",
+    "title": "Threes",
+    "year": 2026,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Alternative Rock",
+      "Indie Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Hollywood Records",
+    "thumb": "covers/39083076.jpg",
+    "discogsUrl": "https://www.discogs.com/release/39083076",
+    "dateAdded": "2026-12-31T13:45:28-08:00"
+  },
+  {
+    "id": 39044393,
+    "artist": "Prince",
+    "title": "3121 Las Vegas Live",
+    "year": 2026,
+    "genre": [
+      "Funk / Soul",
+      "Pop"
+    ],
+    "style": [
+      "Ballad",
+      "Funk",
+      "Soul"
+    ],
+    "format": "Vinyl",
+    "label": "NPG Records",
+    "thumb": "covers/39044393.jpg",
+    "discogsUrl": "https://www.discogs.com/release/39044393",
+    "dateAdded": "2026-12-31T13:42:30-08:00"
+  },
+  {
+    "id": 32250999,
+    "artist": "Zouz",
+    "title": "Jours De Cendre",
+    "year": 2024,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Math Rock"
+    ],
+    "format": "Vinyl",
+    "label": "Simone Records",
+    "thumb": "covers/32250999.jpg",
+    "discogsUrl": "https://www.discogs.com/release/32250999",
+    "dateAdded": "2026-12-31T13:40:35-08:00"
+  },
+  {
+    "id": 39173364,
+    "artist": "6lack",
+    "title": "Free 6lack",
+    "year": 2026,
+    "genre": [
+      "Hip Hop",
+      "Funk / Soul"
+    ],
+    "style": [
+      "Contemporary R&B",
+      "Trap"
+    ],
+    "format": "Vinyl",
+    "label": "LVRN",
+    "thumb": "covers/39173364.jpg",
+    "discogsUrl": "https://www.discogs.com/release/39173364",
+    "dateAdded": "2026-12-31T13:39:54-08:00"
+  },
+  {
+    "id": 4960353,
+    "artist": "Eagles",
+    "title": "Their Greatest Hits 1971-1975",
+    "year": 1996,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Folk Rock",
+      "Country Rock",
+      "Classic Rock"
+    ],
+    "format": "CD",
+    "label": "Asylum Records",
+    "thumb": "covers/4960353.jpg",
+    "discogsUrl": "https://www.discogs.com/release/4960353",
+    "dateAdded": "2026-12-31T13:38:07-08:00"
+  },
+  {
+    "id": 13068270,
+    "artist": "Lettuce",
+    "title": "Crush",
+    "year": 2019,
+    "genre": [
+      "Funk / Soul"
+    ],
+    "style": [
+      "Funk"
+    ],
+    "format": "Vinyl",
+    "label": "Lettuce Records",
+    "thumb": "covers/13068270.jpg",
+    "discogsUrl": "https://www.discogs.com/release/13068270",
+    "dateAdded": "2026-12-31T13:36:00-08:00"
+  },
+  {
+    "id": 27494748,
+    "artist": "LEKTRON",
+    "title": "Lektron",
+    "year": 2023,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Asian Man Records",
+    "thumb": "covers/27494748.jpg",
+    "discogsUrl": "https://www.discogs.com/release/27494748",
+    "dateAdded": "2026-12-31T13:35:12-08:00"
+  },
+  {
+    "id": 382883,
+    "artist": "The Hives",
+    "title": "Veni Vidi Vicious",
+    "year": 2000,
+    "genre": [
+      "Rock"
+    ],
+    "style": [
+      "Garage Rock",
+      "Punk"
+    ],
+    "format": "Vinyl",
+    "label": "Burning Heart Records",
+    "thumb": "covers/382883.jpg",
+    "discogsUrl": "https://www.discogs.com/release/382883",
+    "dateAdded": "2026-12-31T13:34:22-08:00"
+  },
+  {
+    "id": 2567790,
+    "artist": "Mumford & Sons",
+    "title": "Sigh No More",
+    "year": 2009,
+    "genre": [
+      "Folk, World, & Country"
+    ],
+    "style": [
+      "Bluegrass",
+      "Folk"
+    ],
+    "format": "Vinyl",
+    "label": "Island Records",
+    "thumb": "covers/2567790.jpg",
+    "discogsUrl": "https://www.discogs.com/release/2567790",
+    "dateAdded": "2026-12-31T13:33:45-08:00"
+  },
+  {
     "id": 2386283,
     "artist": "Wavves",
     "title": "King Of The Beach",
@@ -415,8 +745,8 @@
   },
   {
     "id": 38543679,
-    "artist": "Rachel Anne Accurso",
-    "title": "I’m So Happy",
+    "artist": "Ms. Rachel",
+    "title": "I'm So Happy",
     "year": 2026,
     "genre": [
       "Children's"
