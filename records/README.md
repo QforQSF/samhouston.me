@@ -32,7 +32,7 @@ python3 -m http.server 8000
 
 ## Files
 
-- `index.html` — the records page (self-contained, no libraries). The crates are defined in the `CRATES` list in its script.
+- `index.html` — the records page (self-contained, no libraries). The crates are defined in the `CRATES` list in its script. Crates follow Discogs tags; to keep an artist out of one, add them to that crate's `not` list.
 - `fetch-collection.mjs` — Node script that pulls from Discogs (zero dependencies)
 - `sample-collection.json` — 20 sample records, used as a fallback when `collection.json` doesn't exist
 - `collection.json` — **generated** by the Action, do not hand-edit

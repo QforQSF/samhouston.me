@@ -169,14 +169,17 @@ const $ = (id) => document.getElementById(id);
 const has = (list, ...names) => (list || []).some((x) => names.includes(x));
 
 // "show" lists the Discogs release IDs whose covers stick out of each crate.
+// "not" lists artists who stay out of a crate, whatever Discogs tags them as.
 const CRATES = [
-  { id: 'punk', name: 'Punk', note: 'Punk, pop punk, hardcore and emo', show: [11533894, 8083608, 35935414], test: (r) => has(r.style, 'Punk', 'Pop Punk', 'Hardcore', 'Emo') },
+  { id: 'punk', name: 'Punk', note: 'Punk, pop punk, hardcore and emo', show: [11533894, 8083608, 35935414], not: ['Panic! At The Disco', 'Machine Gun Kelly', 'The White Stripes', 'We Were Promised Jetpacks.'], test: (r) => has(r.style, 'Punk', 'Pop Punk', 'Hardcore', 'Emo') },
   { id: 'blink', name: 'Blink-182', note: 'Yes, they get their own crate', show: [36588706, 4243612, 6826385], test: (r) => r.artist === 'Blink-182' },
-  { id: 'indie', name: 'Indie', note: 'Indie rock and indie pop', show: [30150737, 14394149, 37952025], test: (r) => has(r.style, 'Indie Rock', 'Indie Pop') },
+  { id: 'indie', name: 'Indie', note: 'Indie rock and indie pop', show: [30150737, 14394149, 37952025], not: ['Chappell Roan', 'Incubus', 'Florence And The Machine', 'Dashboard Confessional', 'Turnstile'], test: (r) => has(r.style, 'Indie Rock', 'Indie Pop') },
   { id: 'old', name: 'Pre-1990', note: 'Pressed before 1990', show: [774430, 448766, 1344932], test: (r) => r.year > 0 && r.year < 1990 },
   { id: 'screen', name: 'Stage and screen', note: 'Soundtracks, scores and Rocky Horror', show: [12767981, 32809845, 14908329], test: (r) => has(r.genre, 'Stage & Screen') },
   { id: 'kids', name: 'Kids’ stuff', note: 'Mister Rogers, Bluey and Ms. Rachel', show: [2211658, 35784901, 38543679], test: (r) => has(r.genre, "Children's") },
 ];
+
+const inCrate = (c, r) => c.test(r) && !(c.not || []).includes(r.artist);
 
 let records = [], at = 0, crate = null;
 const sleeves = new Map();
@@ -230,7 +233,7 @@ function flipTo(n) {
 
 function drawCrates() {
   for (const c of CRATES) {
-    const inside = records.filter(c.test);
+    const inside = records.filter((r) => inCrate(c, r));
     if (!inside.length) continue;
     const pictured = inside.filter((r) => /\.\w+$/.test(r.thumb || ''));
     const picks = [...new Set([...c.show.map((id) => pictured.find((r) => r.id === id)).filter(Boolean), ...pictured])].slice(0, 3);
@@ -261,7 +264,7 @@ const SORTS = {
 function drawList() {
   const words = plain($('search').value).split(/\s+/).filter(Boolean);
   const list = records
-    .filter((r) => !crate || crate.test(r))
+    .filter((r) => !crate || inCrate(crate, r))
     .filter((r) => { const text = plain([r.artist, r.title, r.label, ...(r.style || []), ...(r.genre || [])].join(' ')); return words.every((w) => text.includes(w)); })
     .sort(SORTS[$('sort').value]);
   $('listTitle').textContent = crate ? crate.name : 'All ' + records.length;
