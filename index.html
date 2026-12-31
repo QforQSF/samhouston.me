@@ -66,6 +66,7 @@
 
     .photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .photos img { width: 100%; height: clamp(300px, 38vw, 560px); object-fit: cover; }
+    .photos img:first-child { object-position: center top; }
     .photos img:last-child { object-position: center 25%; }
     .credit { padding: 14px 5vw; font-size: 15px; color: var(--quiet); }
     .story { display: flex; flex-direction: column; gap: 20px; }
